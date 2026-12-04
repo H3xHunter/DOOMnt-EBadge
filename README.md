@@ -2,7 +2,7 @@
 
 A fixed-point raycaster shooting gallery for the JieLi AC707N e-badge, built on top of Electronic Cats' badge firmware research. DOOM-style look, no floats, no framebuffer, about 18 KB of dynamic RAM.
 
-[FILL: photo or short video of the game running on the badge]
+![DOOM'nt running on the badge](assets/demo.gif)
 
 > **This is not a port of real DOOM.** Real DOOM needs a 259 KB framebuffer at native resolution and a multi-megabyte heap. The badge has about 218 KB of SRAM in total. This is a Wolfenstein-style raycaster that borrows the look.
 
