@@ -313,7 +313,7 @@ void targets_init(void) {
      * new function. */
     g_player_x_fx = CAMERA_X_FX;
     g_player_y_fx = CAMERA_Y_FX;
-    g_last_advance_ms = 0;   /* forces delta_ms=0 on the next advance() of this session */
+    g_last_advance_ms = 0;   /* forces delta_ms=0 on the next advance() after this reset */
 }
 
 /* Minimum angular difference between two Q8 angles (0-255 = 0-360°), in Q8.
@@ -383,8 +383,7 @@ static void game_core_try_fire(uint32_t now_ms) {
 /* ==================== Movement ====================
  * Speed as a rate (cells/second), not as a fixed displacement per
  * call -- game_core_advance() can run at an irregular cadence on the
- * real badge (LVGL scheduler jitter, already documented in earlier
- * audits of this project), so tying the displacement to "per
+ * real badge (LVGL scheduler jitter), so tying the displacement to "per
  * call" made the game feel much slower there than in the
  * simulator (stable 60fps). 3.0 cells/sec = the same perceived speed
  * the old design already gave (0.05 cells/call * 60

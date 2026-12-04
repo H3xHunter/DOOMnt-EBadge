@@ -15,7 +15,7 @@ Numbers come from reading the SDK's linker script and map file (`sdk.ld`, `sdk.m
 | General heap | 56.4 KB |
 | Game while open | about 80 bytes static, about 18 KB dynamic |
 
-- The linker enforces a 32 KB minimum heap. A static audit put the margin above that floor at about 26 KB.
+- The linker enforces a 32 KB minimum heap. A static estimate puts the margin above that floor at about 26 KB.
 - The game's dynamic memory is the 14,400 byte band buffer plus a per-column cache. Both are allocated when the game opens and freed when it closes, so the rest of the firmware keeps its heap.
 - Not measured: free heap at runtime with BLE and LVGL active during play.
 

@@ -2,7 +2,7 @@
 /*
  * platform_sdl.c — Native DOOM'nt simulator for PC (SDL2).
  *
- * Equivalent of game_screen.c but for Linux/Kali instead of the badge:
+ * Equivalent of game_screen.c but for a Linux PC instead of the badge:
  * same game_core.c (symlink, unmodified), a 360x360 SDL window instead
  * of GRAM, keyboard/mouse instead of touch/ADKEY. game_core.c knows
  * nothing about any of this -- it is only consumed through its public API (see game_core.h).

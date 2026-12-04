@@ -161,7 +161,7 @@ static uint8_t g_game_band;
  * sprite, which DOES stay in game_screen.c (see game_core.h). */
 
 /* Procedural gun sprite, ported from the reference prototype (canvas
- * 240x240, drawGun() function in badge-raycaster-prototype.jsx) and scaled
+ * 240x240, drawGun() function) and scaled
  * x1.5 to this 360x360 screen. It is a fixed on-screen HUD overlay
  * (yaw only rotates the world, the gun does not move) -- it is drawn the same way as
  * the targets: by rectangles/trapezoid intersected with the current band,
@@ -509,8 +509,8 @@ void game_force_exit(void) {
         g_game_frame_timer = NULL;
     }
 
-    /* DIAGNOSTIC (temporary, no forced refresh -- see the investigation of
-     * this session: lv_refr_now() is a no-op in this project because
+    /* DIAGNOSTIC (temporary, no forced refresh -- lv_refr_now() is a
+     * no-op in this project because
      * lv_port_disp.c deletes disp->refr_timer, and there is no other
      * synchronous-refresh function already proven here). Best-effort: if lv_timer_handler()
      * already ran a cycle between this line and a freeze inside
@@ -526,9 +526,9 @@ void game_force_exit(void) {
      * still in progress (lcd_draw_kistart()/lcd_draw_continue() are non-
      * blocking -- see dbi.h) if the escape hatch is detected mid
      * streaming cycle. Without this wait, the free() below could release
-     * memory the DMA controller is still reading -- main
-     * candidate identified in this session's audit for the freeze
-     * reported on real hardware after using the escape hatch. */
+     * memory the DMA controller is still reading -- the main
+     * suspect for the freeze reported on real hardware after using
+     * the escape hatch. */
     lcd_wait_busy();
 
     if (g_band_buf) {
