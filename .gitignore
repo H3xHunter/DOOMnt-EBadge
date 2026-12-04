@@ -1,0 +1,8 @@
+*.o
+sim/doomnt_sim
+*.ufw
+*.bin
+venv/
+objs/
+firmware-builds/
+__pycache__/
