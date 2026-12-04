@@ -8,6 +8,8 @@ A fixed-point raycaster shooting gallery for the JieLi AC707N e-badge, built on 
 
 ## Status
 
+[Issues log](docs/issues-log.md)
+
 - The game runs and plays well on real hardware as a separate screen launched from the badge menu. Tested on the build from 2026-09-15 (21:35 UTC).
 - Known issues:
   - **The badge can still freeze.** It first showed up around the exit path (holding the fire button for 15 s is the only safe exit). Adding `lcd_wait_busy()` before freeing the band buffer did not fully resolve it, and the cause is not known yet.
@@ -35,6 +37,8 @@ A fixed-point raycaster shooting gallery for the JieLi AC707N e-badge, built on 
 
 ## How it fits in memory
 
+[Memory budget](docs/memory-budget.md)
+
 A full 360x360 RGB565 framebuffer is 259 KB, more than the whole SRAM. The trick is that the display controller keeps its own GRAM, so the game renders in horizontal bands into a 14,400 byte buffer and streams each band to the panel. The game renders at 180x180 and upscales 2x with nearest neighbor while sending each band.
 
 Game buffers are allocated only while the game is open, so the rest of the firmware keeps its heap. Details and the RAM map are in `docs/memory-budget.md`.
@@ -53,6 +57,8 @@ make
 Mouse drag rotates, W or Up moves forward, Space fires, Esc quits. `core/game_core.c` is the same logic that runs on the badge.
 
 ## Put it on the badge
+
+[Flashing](docs/flashing.md) · [Integration](firmware/integration.md)
 
 You need the Electronic Cats `jieli-ble-badge-research` repo and its build setup. This repo does not include the JieLi SDK, firmware images or toolchain.
 
