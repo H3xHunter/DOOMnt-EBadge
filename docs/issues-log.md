@@ -7,7 +7,7 @@ Every problem hit while building DOOM'nt, with symptom, root cause, fix and why 
 **Full DOOM does not fit in RAM**
 - Symptom: a 360x360 RGB565 framebuffer is 259 KB, more than the whole SRAM (about 218.7 KB).
 - Fix: render in horizontal bands into a small buffer and stream each band to the display controller's own GRAM with `lcd_set_draw_area` + `lcd_draw_kistart` / `lcd_draw_continue`.
-- Why it works: the JD9855 keeps its own GRAM. A demo that uploads a 253 KB image through a 14.4 KB recycled buffer proved it. The band buffer is 14,400 bytes.
+- Why it works: the panel controller keeps its own GRAM. A demo that uploads a 253 KB image through a 14.4 KB recycled buffer proved it. The band buffer is 14,400 bytes.
 
 **Link error, `ram0` over by 28,448 bytes**
 - Root cause: a static 86,400 byte band buffer (a 120 row band).
@@ -26,8 +26,9 @@ Every problem hit while building DOOM'nt, with symptom, root cause, fix and why 
 
 ## Display
 
-**Wrong controller in an old comment**
-- A driver comment said ST77916. The datasheet shows the panel uses a JD9855, and the comment was corrected.
+**Two panel drivers, easy to mix up**
+- The Electronic Cats firmware carries two panel drivers: `lcd_qspi_st77916_320x385.c` (retargeted to 360x360) for the E87, and `lcd_qspi_badge2_360x360.c` for the DG01 wristband, whose panel is a JD9855 (lc9855-class).
+- Early in this work the JD9855 was wrongly taken to be this badge's controller, because the second driver's comment names it. This badge is an E87, and its build enables the ST77916 driver (`TCFG_LCD_SPI_ST77916_ENABLE 1`, the other off). The game's band streaming to GRAM is confirmed working on this panel.
 
 **180x180 logical size updated only a quarter of the panel**
 - Root cause: `lcd_set_draw_area()` calls used `SCREEN_W-1` / `SCREEN_H-1`, which became 179 on a 360 panel.
@@ -80,7 +81,7 @@ Every problem hit while building DOOM'nt, with symptom, root cause, fix and why 
 
 - **`connect` failing:** run `qix scan` first, even if it finds nothing. The cause is unknown; initializing the Bluetooth stack is a guess.
 - **Unstable BLE:** reset the adapter (see `flashing.md`) and wait for `UP RUNNING`.
-- **Custom to custom flash timed out:** the write timeout in the `qix` transport was 5 s; raising it to 15 s fixed it. The cause was the timeout, not pairing.
+- **Custom to custom flash timed out:** the write timeout in the `qix` transport was 5 s; raising it to 15 s fixed it. The cause was the timeout, not pairing. That change is local (`send_raw()` in `tools/qix-ble/qix_ble/transport.py`); Electronic Cats' repo still has 5 s as of `1802a88`.
 - **Interference:** a transfer of about 1 MB takes minutes. If it fails midway, retry away from busy 2.4 GHz traffic.
 - **Hung badge:** there is no power-off and no recovery port, so you wait for the battery to drain.
 

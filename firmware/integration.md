@@ -7,7 +7,15 @@ Edits to four files that are **not** part of this folder. They are written as di
 `$SDK` = the JieLi SDK repo root (`e_badge_707_sdk_200`), `$L` = `$SDK/SDK/apps/common/ui/lvgl_v8`.
 
 Prerequisite: this assumes the Electronic Cats badge-menu patch is already applied. Copy
-`core/*` and `firmware/*.c|*.h` into `$L` first (see `install-into-sdk.sh`).
+`core/*` and `firmware/*.c|*.h` into `$L` first (see `install-into-sdk.sh`, which takes `$L` as its
+argument, not the SDK root).
+
+**Board: E87 only (two ADKEY buttons).** The edits below were checked on 2026-12-04 against Electronic
+Cats `main` at `1802a88` (vanilla SDK `d016768`, `--board e87`): each snippet's "before" lines match
+exactly once in the current vendor files, and a full build with all of them applied succeeds. Do not
+use them for `--board dg01`: in `keypad_read()` that board's one-button branch comes before the code
+you add in section 2 and returns early, so the game would get no move, fire or exit, and a short
+press on its single-target keypad group would leave the game at once.
 
 ---
 

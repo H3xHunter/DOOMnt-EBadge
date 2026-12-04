@@ -10,10 +10,12 @@ From the root of Electronic Cats' `jieli-ble-badge-research`, after the game fil
 
 ```sh
 ./scripts/setup-badge-build.sh --skip-toolchain   # only if post-build tools are missing
-./scripts/build-badge-fw.sh --chipkey <CHIPKEY> --ota
+./scripts/build-badge-fw.sh --board e87 --ota
 ```
 
-Use the chipkey their docs list for your board. The script writes `firmware-builds/custom-fw-ac707n-<UTC timestamp>.ufw`. Find the newest with `ls -t firmware-builds/*.ufw | head -1`.
+This game is for the two-button E87 only. `--board e87` is Electronic Cats' default, and it already uses the right chipkey for that board, so you don't need `--chipkey`. Pass it only if your unit's key differs, using the value their docs list for your board. Never build this game with `--board dg01`: that wristband has one button and a different panel, touch controller and flash command.
+
+The script writes `firmware-builds/custom-fw-ac707n-<UTC timestamp>.ufw`. Find the newest with `ls -t firmware-builds/*.ufw | head -1`.
 
 Notes:
 - The script expects the toolchain at `/opt/jieli/pi32v2`. If that is a symlink into your repo folder, it breaks when you move the folder.
@@ -53,6 +55,7 @@ What the variables do is partly inferred from their names, so check `qix --help`
 
 ## If it fails
 
+- **Flashing a custom build over a custom build times out on the final write:** the `qix` client waits only 5 s for the write to the `FD02` characteristic. What fixed it for me was changing that wait to 15 s in Electronic Cats' `tools/qix-ble/qix_ble/transport.py`, in `send_raw()`: `fut.result(timeout=5.0)` becomes `fut.result(timeout=15.0)`. This is a local change, not part of their repo as of `1802a88`, so you have to make it yourself.
 - **"failed to connect":** repeat the reset sequence, then remove the stale pairing with `bluetoothctl remove <BADGE_MAC>`.
 - **Fails midway:** it is probably 2.4 GHz interference. Retry the same `.ufw` somewhere quieter. Passing the badge's address means the wrong device cannot receive it.
 - **Badge hangs:** there is no power-off. Wait for the battery to drain.

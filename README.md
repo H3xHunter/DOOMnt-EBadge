@@ -29,8 +29,9 @@ A fixed-point raycaster shooting gallery for the JieLi AC707N e-badge, built on 
 
 | Part | Detail |
 |---|---|
+| Board | E87 / DragonJAR badge, two ADKEY buttons. The only board this game supports (see below) |
 | SoC | JieLi AC707N (BR35 family, pi32v2), no FPU |
-| Display | 360x360 round, RGB565, JD9855 controller with its own GRAM |
+| Display | 360x360 round, RGB565, QSPI, ST77916-class controller with its own GRAM |
 | Touch | AXS5106L capacitive |
 | Memory | about 218.7 KB SRAM, 4 MB NOR flash |
 | Constraint | linker enforces a 32 KB minimum heap; the OTA slot is 995,616 bytes |
@@ -62,11 +63,15 @@ Mouse drag rotates, W or Up moves forward, Space fires, Esc quits. `core/game_co
 
 You need the Electronic Cats `jieli-ble-badge-research` repo and its build setup. This repo does not include the JieLi SDK, firmware images or toolchain.
 
-1. Follow the Electronic Cats build docs until you can build their stock firmware.
-2. Run `firmware/install-into-sdk.sh <path-to-sdk>` to copy the game files into the SDK tree. The sources must live inside the SDK tree because the SDK link step only collects objects it builds itself.
-3. Apply the small edits in `firmware/integration.md` (menu entry, button mapping, source list).
-4. Regenerate the Electronic Cats patch and build with their scripts.
+**Supported board: the two-button E87 only** (`--board e87`, Electronic Cats' default). Do not build this for the DG01 wristband (`--board dg01`). It has a single button, so the game could not fire, move or exit, and its button handler runs before the game's button code.
+
+1. Follow the Electronic Cats build docs until you can build their stock E87 firmware.
+2. Run `firmware/install-into-sdk.sh <sdk-root>/SDK/apps/common/ui/lvgl_v8` to copy the game files into the SDK tree. Pass that `lvgl_v8` directory, not the SDK root. The sources must live inside the SDK tree because the SDK link step only collects objects it builds itself.
+3. Apply the small edits in `firmware/integration.md` (menu entry, button mapping, source list, wallpaper).
+4. Regenerate the Electronic Cats patch (their build guide, "Modifying the firmware"), then build with `./scripts/build-badge-fw.sh --board e87 --ota`.
 5. Flash with their `qix` tool. See `docs/flashing.md`.
+
+Last checked on 2026-12-04 against Electronic Cats `main` at `1802a88` and the vanilla SDK commit `d016768`: the install script, every edit in `integration.md` and a full E87 build all worked (`app.bin` 962,976 bytes, 32,640 bytes spare in the OTA slot). A newer upstream may move the lines those edits anchor on.
 
 ## Problems found along the way
 
