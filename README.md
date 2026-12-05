@@ -1,6 +1,6 @@
 # DOOM'nt
 
-A fixed-point raycaster shooting gallery for the JieLi AC707N e-badge, built on top of Electronic Cats' badge firmware research. DOOM-style look, no floats, no framebuffer, about 18 KB of dynamic RAM.
+A fixed-point raycaster shooting gallery for the JieLi AC707N e-badge, built on top of [Electronic Cats' badge firmware research](https://github.com/ElectronicCats/jieli-ble-badge-research). DOOM-style look, no floats, no framebuffer, about 18 KB of dynamic RAM.
 
 ![DOOM'nt running on the badge](assets/demo.gif)
 
