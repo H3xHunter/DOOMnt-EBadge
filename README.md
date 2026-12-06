@@ -16,7 +16,7 @@ A fixed-point raycaster shooting gallery for the JieLi AC707N e-badge, built on 
   - There is no power-off and no recovery port, so a frozen badge usually has to wait until the battery drains. Keep that in mind before you flash.
   - On the PC simulator, holding W can make the process exit after a random time. Root cause unknown, not yet checked on hardware.
   - Single- vs multi-touch on the AXS5106L touch controller was never tested; the game assumes single touch.
-- **Flashing a badge can brick it.** There is no UART and no USB recovery; firmware only updates over BLE. Read the Electronic Cats flashing docs first and flash at your own risk.
+- **Flashing a badge can brick it.** Read the Electronic Cats flashing docs first and flash at your own risk.
 
 ## What it does
 
